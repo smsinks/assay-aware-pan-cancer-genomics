@@ -1502,7 +1502,7 @@ def figure5() -> None:
                    label="Total-burden diagnostic"),
         ],
         frameon=False, ncol=1, fontsize=5,
-        loc="upper right", borderaxespad=.25,
+        loc="upper left", borderaxespad=.25,
         borderpad=0.35, handletextpad=0.35, columnspacing=0.65,
     )
     _finish_legend(specification_legend)
@@ -1712,7 +1712,7 @@ def figure5() -> None:
                    color=COLORS["orange"], label="Random-effects"),
         ],
         frameon=False, ncol=1, fontsize=5,
-        loc="upper right", borderaxespad=.25,
+        loc="upper left", borderaxespad=.25,
         borderpad=0.4, handletextpad=0.4, columnspacing=0.75,
     )
     _finish_legend(heterogeneity_legend)

@@ -162,7 +162,7 @@ def adjust(fig,key):
             labels = [t.get_text() for t in legend.texts]
             bottom, top = ax.get_ylim()
             ax.set_ylim(bottom, top + (top - bottom) * .23)
-            ax.legend(legend.legend_handles, labels, loc='upper right', ncol=1,
+            ax.legend(legend.legend_handles, labels, loc='upper left', ncol=1,
                       prop=FontProperties(family='Arial', size=5), frameon=False,
                       borderaxespad=.25, handlelength=1.8, labelspacing=.30,
                       handletextpad=.5)
