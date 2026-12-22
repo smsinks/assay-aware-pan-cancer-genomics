@@ -107,7 +107,7 @@
       "version_or_snapshot": "DepMap Public 26Q1",
       "required_for_full_reconstruction": true,
       "redistributed": false,
-      "access": "provider download and terms",
+      "access": "https://depmap.org/portal/data_page/",
       "sha256": "ea4e0b2a3bc806f81df62689a5ae75f1a100135727a3d7b8a4c7ccc8815183f8"
     },
     {
@@ -117,7 +117,7 @@
       "version_or_snapshot": "DepMap Public 26Q1",
       "required_for_full_reconstruction": true,
       "redistributed": false,
-      "access": "provider download and terms",
+      "access": "https://depmap.org/portal/data_page/",
       "sha256": "e610a4cefb13a82b5b256b47eb08b63ff14843f8dbd0fb164bc0a32688e5b89e"
     },
     {
@@ -127,7 +127,7 @@
       "version_or_snapshot": "DepMap Public 26Q1",
       "required_for_full_reconstruction": true,
       "redistributed": false,
-      "access": "provider download and terms",
+      "access": "https://depmap.org/portal/data_page/",
       "sha256": "a86cd8c92b86d5507e63103f06a507913897c85262e0a0d7e44fa22768dd4dc9"
     },
     {
@@ -137,7 +137,7 @@
       "version_or_snapshot": "PRISM Repurposing Secondary Screen 25Q2",
       "required_for_full_reconstruction": true,
       "redistributed": false,
-      "access": "provider download and terms",
+      "access": "https://depmap.org/portal/data_page/",
       "sha256": "e94d2e2cb08f310841ef6d612ffaf182f66cb54dfe100a239eb0fbf23261a1d7"
     },
     {
@@ -147,18 +147,18 @@
       "version_or_snapshot": "PRISM Repurposing Secondary Screen 25Q2",
       "required_for_full_reconstruction": true,
       "redistributed": false,
-      "access": "provider download and terms",
+      "access": "https://depmap.org/portal/data_page/",
       "sha256": "dff8ef0b11084a0a94dc7f275880a08c14a89c3812d3d20c3d42e664881a7cb4"
     },
     {
       "id": "directed_human_interactome",
       "kind": "file",
       "path": "data/external/interactome/Human_Interactome.xlsx",
-      "version_or_snapshot": "author-supplied directed interactome",
+      "version_or_snapshot": "Author-supplied workbook, 464,668 directed records and 36,928 endpoint identifiers",
       "required_for_full_reconstruction": true,
       "redistributed": false,
-      "access": "obtain from the study author",
-      "sha256": null
+      "access": "The authors compiled the workbook in MATLAB from the UCSC SuperPathway, ChEA, KEA and BioGRID. See data/external/README.md for citations. Exact input releases and redistribution terms are unconfirmed. Contact the corresponding author about access.",
+      "sha256": "c705b98cd4147f0475f80c3cf4079ef7c051c04b77a15ccb54221bdaab571ea1"
     }
   ]
 }

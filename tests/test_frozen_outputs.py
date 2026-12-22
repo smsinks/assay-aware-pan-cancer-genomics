@@ -11,7 +11,7 @@ class FrozenOutputTests(unittest.TestCase):
     def test_inventory_and_integrity(self):
         checks = preflight()
         self.assertTrue(checks["ready"], checks["missing"])
-        self.assertEqual(checks["tables"], 43)
+        self.assertEqual(checks["tables"], 45)
         self.assertEqual(checks["main_figures"], 9)
         self.assertEqual(checks["supplementary_figures"], 7)
         manifest = verify_manifest()
@@ -19,7 +19,7 @@ class FrozenOutputTests(unittest.TestCase):
 
     def test_headline_sentinels(self):
         results = headline_results()
-        self.assertEqual(results["cohort"]["selected_tissue_tumours"], 132_181)
+        self.assertEqual(results["cohort"]["selected_tumours"], 132_181)
         self.assertEqual(results["cohort"]["contributing_studies"], 367)
         self.assertAlmostEqual(results["gene_prevalence_pct"]["TP53"], 37.42)
         self.assertAlmostEqual(

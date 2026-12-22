@@ -16,7 +16,7 @@ For a tested pair A/B, leave-two-out burden is total mutation burden minus the m
 indicators for A and B. It therefore cannot condition on a total containing the two
 outcomes whose association is being estimated. Full-cohort, WES/WGS and targeted-panel
 estimates are reported for every pair. Study-specific and leave-one-study-out estimates
-are additionally written for the displayed network and principal reference contexts.
+are additionally written for the fixed list of 48 study-sensitivity contexts.
 """
 from __future__ import annotations
 
@@ -120,6 +120,7 @@ def pair_stats(joint: set[str], a_set: set[str], b_set: set[str], min_denom: int
     n10, n01 = n_a - n11, n_b - n11
     n00 = n - n11 - n10 - n01
     _, p = fisher_exact([[n11, n10], [n01, n00]], alternative="two-sided")
+    p = max(float(p), 1e-300)  # conservative reporting bound before BH
     odds, lo, hi = odds_ci(n11, n10, n01, n00)
     return {
         "n": n, "nA": n_a, "nB": n_b, "nBoth": n11,
@@ -302,7 +303,7 @@ def _finish_accumulator(acc: dict[str, np.ndarray]) -> tuple[np.ndarray, ...]:
         lo = np.exp(np.log(odds) - 1.96 * se)
         hi = np.exp(np.log(odds) + 1.96 * se)
         stat = acc["diff"] ** 2 / acc["diffvar"]
-        p = chi2.sf(stat, 1)
+        p = np.maximum(chi2.sf(stat, 1), 1e-300)  # conservative bound for extreme tails before BH
     # A pooled zero numerator or denominator implies a zero/infinite MH estimate. It is
     # not made finite with pseudo-counts; report the OR and CI as non-estimable. The
     # unshifted score-test P value can remain available as a separate test result.
@@ -349,7 +350,7 @@ def _cmh_from_counts(counts: np.ndarray, stratum_mask: np.ndarray | None = None)
     informative = score_variance > 0
     diff = np.sum(a - expected)
     diffvar = np.sum(score_variance)
-    p = float(chi2.sf(diff**2 / diffvar, 1)) if diffvar > 0 else np.nan
+    p = max(float(chi2.sf(diff**2 / diffvar, 1)), 1e-300) if diffvar > 0 else np.nan
 
     ad = a * d
     bc = b * c
@@ -703,44 +704,17 @@ def cmh_adjusted(out: pd.DataFrame, context: dict) -> pd.DataFrame:
 
 
 def _heterogeneity_contexts(result: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Return principal, reference and displayed-network contexts with provenance."""
-    selected: dict[tuple[str, str], set[str]] = {}
-    for pair, cancer in PRINCIPAL_HETEROGENEITY_CONTEXTS:
-        selected.setdefault((pair, cancer), set()).add("prespecified principal context")
-    for pair, cancer in REFERENCE_CONTEXTS:
-        selected.setdefault((pair, cancer), set()).add("prespecified reference context")
-
-    display_path = TABLES.parent / "source_data" / "figure8_main_edge_contexts.csv"
-    if display_path.exists():
-        displayed = pd.read_csv(display_path, usecols=["cancer", "pair"]).drop_duplicates()
-        for record in displayed.itertuples(index=False):
-            selected.setdefault((str(record.pair), str(record.cancer)), set()).add(
-                "Figure 8 displayed context"
-            )
+    """Read the analysis set independently of figure rendering and output history."""
+    from pathlib import Path
+    keys = pd.read_csv(Path(__file__).resolve().parents[1] / "config" / "heterogeneity_contexts.csv")
+    columns = ["cancer", "pair"]
+    if len(keys) != 48 or keys.duplicated(columns).any() or keys.isna().any().any():
+        raise ValueError("Expected 48 unique, fully annotated study-sensitivity keys")
     if result is not None:
-        sarc_candidates = result[
-            result.cancer.eq("SARC")
-            & result.noBurdenCrossAssayConcordant.fillna(False)
-            & result.noBurden_full_fdr.lt(1e-6)
-            & (
-                result.noBurden_full_or.le(0.5)
-                | result.noBurden_full_or.ge(2.0)
-            )
-        ]
-        for record in sarc_candidates.itertuples(index=False):
-            selected.setdefault((str(record.pair), str(record.cancer)), set()).add(
-                "sarcoma assay-metadata sensitivity context"
-            )
-    return pd.DataFrame(
-        [
-            {
-                "pair": pair,
-                "cancer": cancer,
-                "selectionSource": "; ".join(sorted(sources)),
-            }
-            for (pair, cancer), sources in sorted(selected.items(), key=lambda item: (item[0][1], item[0][0]))
-        ]
-    )
+        found = keys.merge(result[columns], on=columns, how="left", indicator=True, validate="1:1")
+        if not found["_merge"].eq("both").all():
+            raise ValueError("A study-sensitivity key is missing from the association screen")
+    return keys[["pair", "cancer", "selectionSource"]]
 
 
 def _meta_analysis(studies: pd.DataFrame) -> dict[str, float]:

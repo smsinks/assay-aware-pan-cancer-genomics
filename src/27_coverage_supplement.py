@@ -148,7 +148,7 @@ def prevalence_sensitivity() -> pd.DataFrame:
         sensitivity.cohortDefinition.eq("All canonical samples"), ["gene", "freqPct"]
     ]
     curated_frequency = sensitivity.loc[
-        sensitivity.cohortDefinition.eq("One tissue sample per patient"),
+        sensitivity.cohortDefinition.eq("Final cohort"),
         ["gene", "freqPct", "nMutated"],
     ]
     shift = all_frequency.merge(
@@ -283,7 +283,7 @@ def main() -> None:
         )
         ax_b.text(1.085, y_text, row.gene, va="center", fontsize=4.7)
     ax_b.set_xlim(-0.12, 1.35)
-    ax_b.set_xticks([0, 1], ["Canonical", "Curated tissue\n(one/patient)"])
+    ax_b.set_xticks([0, 1], ["Distinct specimens\n(n = 227,245)", "Final cohort\n(n = 132,181)"])
     ax_b.set_ylabel("Assay-aware prevalence (%)")
     shift_legend = ax_b.legend(
         handles=[

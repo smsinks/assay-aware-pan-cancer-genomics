@@ -1,0 +1,2 @@
+context,testLabel,analysisN,analysisEvents,nGroups,testStatistic,logRankP,displayPText,testStatus
+KRAS–TP53 (Pan-cancer),four-group log-rank test,72612,25531,4,1949.565121,1e-300,Log-rank P < 10⁻³⁰⁰,upper bound

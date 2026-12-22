@@ -99,13 +99,13 @@ def cohort_summary(analysis_root: Path, complete_tables: Path) -> pd.DataFrame:
         ),
         ("canonical_specimens", len(canonical), "specimens"),
         (
-            "studies_with_eligible_tissue_specimens",
+            "studies_with_eligible_specimens",
             tissue.studyId.nunique(),
             "studies",
         ),
-        ("eligible_tissue_specimens", len(tissue), "specimens"),
+        ("eligible_specimens", len(tissue), "specimens"),
         ("contributing_studies", selected.studyId.nunique(), "studies"),
-        ("selected_tissue_tumours", len(selected), "tumours"),
+        ("selected_tumours", len(selected), "tumours"),
         ("reviewed_cancer_families", selected.broadCancerCode.nunique(), "families"),
         ("detailed_oncotree_codes", selected.analysisCancerCode.nunique(), "codes"),
         ("genes_in_compendium", len(panel), "genes"),
@@ -177,6 +177,10 @@ def export_tables(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     specifications: dict[str, tuple[Path, list[str] | None]] = {
+        "survival_complete_screen.csv": (analytical_tables / "survival_unbiased_screen.csv", None),
+        "survival_screen_eligibility.csv": (analytical_tables / "survival_unbiased_screen_audit.csv", None),
+        "survival_selected_ph_tests.csv": (analytical_tables / "figure9_latest_ph_diagnostics.csv", None),
+        "survival_pan_cancer_logrank.csv": (source / "figure9_panel_e_logrank.csv", None),
         "cohort_by_cancer.csv": (
             source / "figureS1_panel_a_cancer_coverage.csv",
             [

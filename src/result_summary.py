@@ -50,6 +50,8 @@ REQUIRED_TABLES = [
     "survival_cancer_specific.csv",
     "survival_sensitivity.csv",
     "survival_complete_screen.csv",
+    "survival_selected_ph_tests.csv",
+    "survival_pan_cancer_logrank.csv",
     "survival_screen_eligibility.csv",
     "hallmark_by_cancer.csv",
     "gene_pair_three_specifications.csv",
@@ -151,7 +153,7 @@ def headline_results() -> dict[str, object]:
 
     return {
         "cohort": {
-            "selected_tissue_tumours": metrics["selected_tissue_tumours"],
+            "selected_tumours": metrics["selected_tumours"],
             "contributing_studies": metrics["contributing_studies"],
             "reviewed_cancer_families": metrics["reviewed_cancer_families"],
             "detailed_oncotree_codes": metrics["detailed_oncotree_codes"],

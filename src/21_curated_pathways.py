@@ -9,7 +9,7 @@ Important scope
 The TCGA paper integrated selected mutations, copy-number alterations, fusions,
 expression and methylation.  The present portal compendium does not have a complete
 sample-level mask for all of those modalities.  Consequently, this stage reports only
-protein-altering mutations in template genes that (i) have a non-empty published
+qualifying mutations in template genes that (i) have a non-empty published
 ``OQL for GAM`` entry and (ii) occur in this project's prespecified 1,341-gene
 compendium.  It must not be interpreted as a reproduction of the TCGA multi-omic
 pathway-alteration frequency.
@@ -263,7 +263,7 @@ def load_templates(panel: pd.DataFrame) -> pd.DataFrame:
         / representation.nEligiblePublishedGenes.replace(0, np.nan)
     )
     representation["analysisScope"] = (
-        "Protein-altering mutations in represented genes with a published genomic-alteration role"
+        "Qualifying mutations in represented genes with a published genomic-alteration role"
     )
     representation["reference"] = "Sanchez-Vega et al., Cell 2018"
     representation["pmid"] = 29625050
@@ -439,7 +439,7 @@ def aggregate_complete(
         "no targeted-panel samples",
     )
     out["analysisDefinition"] = (
-        "At least one retained protein-altering mutation among represented genes with a "
+        "At least one qualifying mutation among represented genes with a "
         "published Sanchez-Vega OQL-for-GAM entry; mutation-only, not TCGA multi-omic frequency"
     )
     return out

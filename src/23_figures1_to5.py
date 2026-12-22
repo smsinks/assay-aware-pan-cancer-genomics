@@ -684,10 +684,10 @@ def figure3() -> None:
         5,
         3,
         figure=fig,
-        width_ratios=[0.145, 1.0, 0.135],
+        width_ratios=[0.062, 1.0, 0.082],
         height_ratios=[0.18, 0.072, 1.0, 0.185, 0.13],
         hspace=0.025,
-        wspace=0.060,
+        wspace=0.025,
     )
     ax_top = fig.add_subplot(gs[0, 1]); ax_col = fig.add_subplot(gs[1, 1])
     ax_col_key = fig.add_subplot(gs[1, 2])
@@ -729,7 +729,7 @@ def figure3() -> None:
     ])
     annotation_cmap = LinearSegmentedColormap.from_list("ann", ["white", COLORS["purple"]])
     ax_col.imshow(annotation, aspect="auto", cmap=annotation_cmap, vmin=0, vmax=100)
-    ax_col.set_yticks([0, 1], ["Targeted\ncases (%)", "Studies\n(relative)"], fontsize=4.3)
+    ax_col.set_yticks([0, 1], ["Targeted (%)", "Studies (relative)"], fontsize=4.3)
     ax_col.set_xticks([]); ax_col.tick_params(length=0)
 
     # Keep the column-track key beside the tracks; it no longer consumes a fourth,
@@ -821,10 +821,12 @@ def figure3() -> None:
                 text_value, color = "—", COLORS["grey"]
             elif callable_n < 50:
                 text_value, color = "·", COLORS["grey"]
+            elif value == 0:
+                text_value, color = "0", COLORS["black"]
             elif value < 0.5:
-                text_value, color = "<1", COLORS["black"]
+                text_value, color = "+", COLORS["black"]
             else:
-                text_value = f"{value:.0f}"
+                text_value = str(int(np.floor(value + 0.5)))
                 color = "white" if value > 0.57 * vmax else COLORS["black"]
             ax_heat.text(col, row, text_value, ha="center", va="center", fontsize=2.42, color=color)
 
@@ -834,7 +836,7 @@ def figure3() -> None:
     y = np.arange(len(genes))
     ax_side.barh(y, global_prev.freqPct, color=[ROLE_COLORS.get(role, COLORS["grey"]) for role in global_prev.roleInCancer], height=0.7)
     ax_side.set_ylim(len(genes) - 0.5, -0.5); ax_side.set_yticks([])
-    ax_side.set_xlabel("Pan-cancer\nprevalence (%)", labelpad=-2)
+    ax_side.set_xlabel("Pan-cancer\nprevalence (%)", labelpad=1.8)
     ax_side.grid(axis="x", color=COLORS["very_light_grey"], lw=0.5)
 
     def draw_title(x_pos: float, title: str) -> None:
@@ -958,7 +960,7 @@ def figure3() -> None:
         )
         .to_csv(SOURCE / "figure3_panel_c_pan_cancer_prevalence.csv", index=False)
     )
-    fig.subplots_adjust(left=0.178, right=0.992, top=0.96, bottom=0.025)
+    fig.subplots_adjust(left=0.092, right=0.990, top=0.96, bottom=0.025)
     # Figure 3 is one integrated gene-by-cancer landscape with aligned marginal
     # tracks, rather than a set of independently interpreted panels; panel letters
     # are therefore deliberately omitted.
@@ -1499,8 +1501,8 @@ def figure5() -> None:
                    markerfacecolor="white", markeredgecolor=COLORS["grey"],
                    label="Total-burden diagnostic"),
         ],
-        frameon=True, fancybox=True, ncol=3, fontsize=3.9,
-        loc="lower right", bbox_to_anchor=(1.0, 1.13), borderaxespad=0,
+        frameon=False, ncol=1, fontsize=5,
+        loc="upper right", borderaxespad=.25,
         borderpad=0.35, handletextpad=0.35, columnspacing=0.65,
     )
     _finish_legend(specification_legend)
@@ -1709,8 +1711,8 @@ def figure5() -> None:
             Line2D([0], [0], marker="D", ls="", markersize=3.4,
                    color=COLORS["orange"], label="Random-effects"),
         ],
-        frameon=True, fancybox=True, ncol=3, fontsize=3.8,
-        loc="lower right", bbox_to_anchor=(1.0, 1.015), borderaxespad=0,
+        frameon=False, ncol=1, fontsize=5,
+        loc="upper right", borderaxespad=.25,
         borderpad=0.4, handletextpad=0.4, columnspacing=0.75,
     )
     _finish_legend(heterogeneity_legend)

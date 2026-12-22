@@ -45,16 +45,16 @@ def apply() -> None:
     """Apply the shared publication profile to Matplotlib."""
     mpl.rcParams.update(
         {
-            # Exported figures use Helvetica throughout. The font is
+            # Exported figures use Arial throughout. The font is
             # available as a system TrueType collection in the build environment and
             # remains embedded as Type 42 text in PDF output.
-            "font.family": "Helvetica",
-            "font.sans-serif": ["Helvetica"],
+            "font.family": "Arial",
+            "font.sans-serif": ["Arial"],
             "mathtext.fontset": "custom",
-            "mathtext.rm": "Helvetica",
-            "mathtext.it": "Helvetica:italic",
-            "mathtext.bf": "Helvetica:bold",
-            "mathtext.sf": "Helvetica",
+            "mathtext.rm": "Arial",
+            "mathtext.it": "Arial:italic",
+            "mathtext.bf": "Arial:bold",
+            "mathtext.sf": "Arial",
             "font.size": 7,
             "axes.titlesize": 8,
             "axes.labelsize": 7,
@@ -168,6 +168,8 @@ def aligned_panel_labels(
 
 def save_figure(fig, stem: Path) -> None:
     """Save vector PDF/SVG and review-ready PNG from one figure object."""
+    from publication_style import style_figure
+    style_figure(fig, stem)
     fig.savefig(stem.with_suffix(".pdf"))
     fig.savefig(stem.with_suffix(".svg"))
     fig.savefig(stem.with_suffix(".png"), dpi=600)

@@ -1,7 +1,7 @@
-# Harmonised genomic profiles of 132,181 tumours resolve recurrent mutations that mark cancer dependencies and survival
+# Pan-cancer analysis of 132,181 tumours links recurrent mutations to cancer cell dependencies and patient survival
 
 This repository contains the analysis and reproducibility materials for an assay-aware
-pan-cancer analysis of 132,181 selected tissue tumours from 367 cBioPortal studies. It
+pan-cancer analysis of 132,181 selected eligible tumours from 367 cBioPortal studies. It
 supports two deliberately separate workflows:
 
 1. **Frozen-output audit (open and fast).** Recomputes headline summaries from the
@@ -99,7 +99,7 @@ combined CSV and JSON request manifests under `results/`.
 
 ## Scientific outputs represented here
 
-- 132,181 selected tissue tumours from 367 contributing studies.
+- 132,181 selected eligible tumours from 367 contributing studies.
 - 89 reviewed cancer families, 673 detailed OncoTree codes and 1,341 genes.
 - Explicit assay-covered (operationally callable), mutation-positive,
   assay-covered mutation-negative and unassayed states across 177,254,721 possible
@@ -115,7 +115,7 @@ combined CSV and JSON request manifests under `results/`.
 - Directed interaction-network annotations with a degree- and cancer-gene-matched
   permutation null.
 - A complete, outcome-independent survival screen requiring both genes to reach 10%
-  assay-aware prevalence within cancer-specific analyses or 5% pan-cancer prevalence,
+  prevalence among jointly assayed tumours in a cancer family or 5% across the cohort among tumours assayed for each gene,
   followed by endpoint and four-state group-size criteria. Separate joint genotype-state
   and formal multiplicative-interaction estimates are accompanied by proportional-hazards
   diagnostics, piecewise hazard ratios, restricted mean survival time differences,
@@ -151,7 +151,7 @@ matrix is deposited, while the main figures retain selected contexts for readabi
 ├── requirements-lock.txt
 ├── results/
 │   ├── figures/                 # 9 main and 7 supplementary PNG files
-│   └── tables/                  # 43 frozen analytical result tables
+│   └── tables/                  # 45 frozen analytical result tables
 ├── src/                         # acquisition, curation, models and figure stages
 └── tests/                       # synthetic analytical contract tests
 ```
@@ -185,3 +185,15 @@ See [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for the commands and expected 
 
 The code is released under the [MIT Licence](LICENSE). Upstream data remain subject to
 their providers' terms. Citation metadata are provided in [CITATION.cff](CITATION.cff).
+
+## December 2026 analysis notes
+
+The study-size requirement is 30 samples in the portal listing plus a somatic mutation profile. The cohort includes 39,318 specimens of unresolved tissue status. Qualifying mutations include 17,363 splice-region records.
+
+Stage 17 reads config/heterogeneity_contexts.csv independently of the network. The 48 contexts include 36 of the 37 Fig 8 comparisons. The 1,249 omission estimates and the 48 summaries can therefore be rebuilt with an empty figure directory. Extreme Fisher, Mantel–Haenszel and log-rank probabilities below 1e-300 are reported using that upper bound. Affected BH values are conservative.
+
+The complete survival screen retains 5,224 contrast estimates. Its warning columns flag 15 UCEC comparisons, 29 coefficient warnings and 15 unbounded confidence intervals. Omitting both fits of each affected pair leaves 430 of the 431 significant cancer-specific joint states. Figure 9a displays the 2,611 joint states with finite limits. All 2,612 enter the proportional hazards screen. The survival_selected_ph_tests.csv table records the separate adjustment of eight selected joint-state tests. The 29 extended tests are in survival_ph_diagnostics.csv.
+
+The interaction workbook is identified by SHA-256 in config/data_manifest.json. Direct matching uses the supplied Protein1 and Protein2 symbols and records the original edge direction. Distance calculations discard self-links, collapse duplicate edges and ignore direction. See [the interaction sources](data/external/README.md#human-interactome) for the four resources and the limits on reconstructing this input. No workbook or patient records are distributed here.
+
+Stage 30 promotes the final versions of Figures 1, 2, 4 and S6. Figure typography is set at native export dimensions by src/publication_style.py. Lettered panels use 8 pt bold, with axis titles and annotations at 5–7 pt. The dense cells in Figure 3 use 4.5 pt text. Install Arial for the same line breaks and positions. The manuscript reproductions scale to the page margins.

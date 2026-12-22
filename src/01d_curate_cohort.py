@@ -2,7 +2,7 @@
 
 Mutation-profiled canonical specimens are classified from study and sample metadata.
 Liquid biopsies, normal material, clonal-haematopoiesis cohorts and experimental models
-are excluded. One representative tissue tumour is selected per patient key using the
+are excluded. One eligible tumour is selected per patient key using the
 ordered specimen classes primary, recurrent, metastatic and unspecified tissue tumour.
 The inclusive tissue set is retained for sampling-unit sensitivity analysis.
 
@@ -373,8 +373,8 @@ def write_sensitivity_tables(meta: pd.DataFrame, panel: pd.DataFrame) -> tuple[p
     cna = pd.read_parquet(PROCESSED / "cna_dedup.parquet")
     masks = {
         "All canonical samples": meta.index,
-        "Biospecimen-eligible tissue": meta.index[meta.tissueEligible],
-        "One tissue sample per patient": meta.index[meta.analysisEligible],
+        "Eligible specimens": meta.index[meta.tissueEligible],
+        "Final cohort": meta.index[meta.analysisEligible],
     }
 
     long_rows = []
@@ -387,7 +387,7 @@ def write_sensitivity_tables(meta: pd.DataFrame, panel: pd.DataFrame) -> tuple[p
         ft["cohortDefinition"] = label
         ft["nCohortSamples"] = len(samples)
         long_rows.append(ft)
-        if label == "One tissue sample per patient":
+        if label == "Final cohort":
             final_freq = ft.copy()
 
     sensitivity = pd.concat(long_rows, ignore_index=True)
@@ -537,7 +537,7 @@ def make_figure(meta: pd.DataFrame, sensitivity: pd.DataFrame, curated: pd.DataF
 
     # Rank/frequency shifts for genes that move most after biospecimen curation.
     all_f = sensitivity[sensitivity.cohortDefinition == "All canonical samples"].copy()
-    cur_f = sensitivity[sensitivity.cohortDefinition == "One tissue sample per patient"].copy()
+    cur_f = sensitivity[sensitivity.cohortDefinition == "Final cohort"].copy()
     merged = all_f[["gene", "freqPct"]].merge(
         cur_f[["gene", "freqPct", "nMutated"]], on="gene", suffixes=("All", "Curated")
     )
@@ -616,7 +616,7 @@ def make_figure(meta: pd.DataFrame, sensitivity: pd.DataFrame, curated: pd.DataF
             ("Duplicate study-sample rows removed", flow_values["duplicates"], "study-sample rows"),
             ("Canonical sample identifiers", flow_values["canonical"], "samples"),
             ("Non-tissue/non-tumour samples removed", flow_values["excluded"], "samples"),
-            ("Biospecimen-eligible tissue samples", flow_values["tissue"], "samples"),
+            ("Eligible specimens", flow_values["tissue"], "samples"),
             (
                 "Additional eligible specimens omitted by one-per-key rule",
                 flow_values["tissue"] - flow_values["final"],
@@ -754,7 +754,7 @@ def write_study_manifest(meta: pd.DataFrame) -> pd.DataFrame:
         ],
         [
             "excluded upstream: " + disposition.reason.fillna(""),
-            "contributes selected tissue tumours",
+            "contributes selected eligible tumours",
             "retained study; all specimen identities represented by a higher-priority overlapping release",
             "retained study; no eligible tissue tumour",
         ],
@@ -958,7 +958,7 @@ def main() -> None:
 
     summary = (
         meta.assign(
-            exclusionReason=meta.exclusionReason.fillna("Eligible tissue sample")
+            exclusionReason=meta.exclusionReason.fillna("Eligible specimen")
         )
         .groupby("exclusionReason")
         .size()
@@ -979,8 +979,8 @@ def main() -> None:
     print("\n=== BIOSPECIMEN-AWARE COHORT ===")
     print(summary.to_string(index=False, float_format=lambda x: f"{x:.2f}"))
     print(f"\nCanonical samples                 : {len(meta):,}")
-    print(f"Biospecimen-eligible tissue       : {meta.tissueEligible.sum():,}")
-    print(f"One tissue sample per patient       : {meta.analysisEligible.sum():,}")
+    print(f"Eligible specimens       : {meta.tissueEligible.sum():,}")
+    print(f"Final cohort       : {meta.analysisEligible.sum():,}")
     print(f"Distinct constructed people         : {meta.loc[meta.analysisEligible, 'personKey'].nunique():,}")
     print(
         "People retaining >1 cancer family  : "

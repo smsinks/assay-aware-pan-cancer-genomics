@@ -1,10 +1,10 @@
 """Stage 25 -- COSMIC-hallmark mutation landscape.
 
 The event unit is a *unique sample--hallmark pair*: a specimen is counted
-once for a hallmark when it has at least one retained protein-altering mutation in any
+once for a hallmark when it has at least one qualifying mutation in any
 panel gene annotated to that hallmark, irrespective of how many annotated genes or
 mutation records occur in the specimen.  Primary prevalence denominators contain only
-selected tissue specimens with a documented WES/WGS assignment.  The 153 presumed
+selected eligible specimens with a documented WES/WGS assignment.  The 153 presumed
 WES/WGS specimens and all targeted-panel specimens are reported as cohort context but
 are not silently treated as fully assayed for every hallmark.
 
@@ -374,11 +374,11 @@ def aggregate_complete(
         "Not assayed by documented WES/WGS",
     )
     grid["eventDefinition"] = (
-        "At least one retained protein-altering mutation in a panel gene annotated to "
+        "At least one qualifying mutation in a panel gene annotated to "
         "the hallmark; unique sample-hallmark union"
     )
     grid["denominatorDefinition"] = (
-        "Selected one-per-patient tissue specimens with documented WES/WGS assignment"
+        "Selected eligible tumour specimens with documented WES/WGS assignment"
     )
     grid["nonAdditivityWarning"] = (
         "Hallmarks overlap; do not sum specimens or percentages across hallmarks"

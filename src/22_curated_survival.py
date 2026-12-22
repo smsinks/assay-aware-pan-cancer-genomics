@@ -497,6 +497,17 @@ def _screen_context_eligibility(
     return audit, eligible
 
 
+def warning_sensitivity(results):
+    results = results.copy()
+    results["excludeWarningContext"] = results.fitStatus.ne("estimated").groupby(results.context).transform("any")
+    results["unboundedCI"] = ~np.isfinite(results.ciHigh) | ~np.isfinite(results.ciLow)
+    results["warningFreeFdr"] = np.nan
+    eligible = ~results.excludeWarningContext & np.isfinite(results.p)
+    for _, subset in results.loc[eligible].groupby(["scope", "contrast"]):
+        results.loc[subset.index, "warningFreeFdr"] = multipletests(subset.p, method="fdr_bh")[1]
+    return results
+
+
 def run_unbiased_survival_screen(
     clinical: pd.DataFrame,
     flags: pd.DataFrame,
@@ -585,6 +596,9 @@ def run_unbiased_survival_screen(
         how="left",
         validate="many_to_one",
     )
+    # Retain all fitted primary contrasts. Repeat BH without either model for
+    # contexts where one or both models generated a warning.
+    results = warning_sensitivity(results)
     audit.to_csv(TABLES / "survival_unbiased_screen_audit.csv", index=False)
     results.to_csv(TABLES / "survival_unbiased_screen.csv", index=False)
     return results, audit
@@ -1443,7 +1457,8 @@ def draw_km(
     valid_groups = data.group.value_counts()
     if (valid_groups >= MIN_GROUP_N).sum() >= 2:
         logrank = multivariate_logrank_test(data.months, data.group, data.event)
-        p_text = f"four-group log-rank P={logrank.p_value:.2g}"
+        bounded = logrank.p_value < 1e-300
+        p_text = "Log-rank P < 10⁻³⁰⁰" if bounded else f"Log-rank P = {logrank.p_value:.3g}"
         logrank_summary = pd.DataFrame(
             [
                 {
@@ -1453,9 +1468,9 @@ def draw_km(
                     "analysisEvents": int(data.event.sum()),
                     "nGroups": int((valid_groups >= MIN_GROUP_N).sum()),
                     "testStatistic": float(logrank.test_statistic),
-                    "logRankP": float(logrank.p_value),
+                    "logRankP": max(float(logrank.p_value), 1e-300),
                     "displayPText": p_text,
-                    "testStatus": "estimated",
+                    "testStatus": "upper bound" if bounded else "estimated",
                 }
             ]
         )
@@ -1651,6 +1666,11 @@ def run_figure9_latest_diagnostics(
     outputs["survival_rmst_differences.csv"] = _add_bh_fdr(
         outputs["survival_rmst_differences.csv"], ["horizonMonths"]
     )
+    ph = outputs["survival_ph_diagnostics.csv"]
+    both = ph.term.eq("Both") & ph.phTestP.notna()
+    assert both.sum() == 8
+    ph.loc[both, "phFdr"] = multipletests(ph.loc[both,"phTestP"], method="fdr_bh")[1]
+    ph.loc[both, "phFdrFamily"] = "Eight selected Fig 9c,d joint-state PH tests"
     for filename, frame in outputs.items():
         frame.to_csv(
             TABLES / f"figure9_latest_{filename.removeprefix('survival_')}",
@@ -1773,6 +1793,8 @@ def make_figure(
         source / "figure9_panel_a_complete_survival_screen.csv", index=False
     )
 
+    # Keep the full table for audit but do not plot unbounded contrasts.
+    screen_display = screen_display.loc[np.isfinite(screen_display.ciHigh)].copy()
     nonsignificant = screen_display.loc[~screen_display.globalFdrSignificant]
     ax_a.scatter(
         nonsignificant.plotLog2HazardRatio,
@@ -2895,7 +2917,7 @@ def render_saved_survival_figures() -> None:
     )
     flags = callability_and_mutation_flags(samples, latest_genes)
     contexts, latest_extended = run_figure9_latest_diagnostics(clinical, flags)
-    screen_results = pd.read_csv(TABLES / "survival_unbiased_screen.csv")
+    screen_results = warning_sensitivity(pd.read_csv(TABLES / "survival_unbiased_screen.csv"))
     models = pd.read_csv(TABLES / "survival_curated_pair_models.csv")
     groups = pd.read_csv(TABLES / "survival_curated_pair_groups.csv")
     audit = pd.read_csv(TABLES / "survival_curated_cohort_audit.csv")

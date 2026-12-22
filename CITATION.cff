@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: >-
   If you use this analysis code or its frozen result tables, please cite this
   software record and the associated article.
-title: Harmonised genomic profiles of 132,181 tumours resolve recurrent mutations that mark cancer dependencies and survival
+title: Pan-cancer analysis of 132,181 tumours links recurrent mutations to cancer cell dependencies and patient survival
 type: software
 authors:
   - family-names: Sinkala
@@ -12,7 +12,7 @@ date-released: 2026-07-21
 license: MIT
 abstract: >-
   Reproducibility materials for an assay-aware pan-cancer analysis of 132,181
-  tissue tumours, including frozen result audits and a gated full reconstruction
+  eligible tumours, including frozen result audits and a gated full reconstruction
   route for users who can supply the documented upstream resources.
 keywords:
   - cancer genomics

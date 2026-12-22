@@ -36,6 +36,7 @@ FULL_SEQUENCE = [
     "29_metadata_sensitivities.py",
     "25_hallmark_supplement.py",
     "27_coverage_supplement.py",
+    "30_promote_approved_figure_layouts.py",
     "build_cbioportal_request_manifest.py",
     "build_cross_layer_evidence.py",
     "export_repository_results.py",

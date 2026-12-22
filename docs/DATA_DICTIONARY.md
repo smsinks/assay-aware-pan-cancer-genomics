@@ -7,8 +7,8 @@
 | Selected tumour | One eligible tissue tumour per patient key after cross-study specimen reconciliation. |
 | Assay-covered gene (operationally callable) | A gene within documented WES/WGS scope or present on the sample's documented targeted panel. Per-locus depth and quality metrics were not uniformly available. |
 | Unassayed gene | A gene outside the documented assay scope for that tumour. |
-| Mutation-positive | At least one retained protein-altering mutation in an assay-covered gene. |
-| Assay-covered mutation-negative | An assay-covered gene without a retained protein-altering mutation. |
+| Mutation-positive | At least one qualifying mutation in an assay-covered gene. |
+| Assay-covered mutation-negative | An assay-covered gene without a qualifying mutation. |
 | Assay-aware prevalence | Mutation-positive tumours divided by assay-covered tumours for the gene. |
 | Primary conditioned odds ratio | Mantel–Haenszel common odds ratio across strata defined by detailed cancer code, study and exact assay or panel, without mutation-burden conditioning. |
 | Leave-two-out burden sensitivity | Primary strata additionally divided by quintiles of total retained mutation burden after subtracting the two tested gene indicators. |

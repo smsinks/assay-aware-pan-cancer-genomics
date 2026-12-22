@@ -33,3 +33,30 @@ and copy-number datasets are filtered to the final tumour cohort.
 Access and use each source under the provider's terms. Keep credentials outside this
 repository. Run `python src/run_all.py --dry-run` from the repository root to report every
 missing gated file before starting a long reconstruction.
+
+## Human interactome
+
+The analysis reads an existing human interaction network. It does not reconstruct it from current database releases. The authors compiled the network in MATLAB using the following resources.
+
+| Source | Contribution |
+| --- | --- |
+| [UCSC SuperPathway](https://doi.org/10.1093/nar/gkt473) | Pathway relationships including activation and inhibition |
+| [ChEA](https://doi.org/10.1093/bioinformatics/btq466) | Transcription factor–target relationships |
+| [KEA](https://doi.org/10.1093/bioinformatics/btp026) | Kinase–substrate relationships |
+| [BioGRID](https://doi.org/10.1093/nar/gkj109) | Human protein interactions supported by affinity capture–mass spectrometry or two-hybrid assays |
+
+Related pathway integration is described in [Sinkala et al. (2018)](https://doi.org/10.18632/oncotarget.25632). The stored order of a protein pair does not establish the direction of a biological effect.
+
+The workbook contains 464,668 records and 36,928 distinct endpoint identifiers. Sheet1 has the columns Protein1, Interaction and Protein2. The counts below describe the stored codes. They are not independent counts of unique gene pairs.
+
+| Code | Records |
+| --- | ---: |
+| `->t` | 413,133 |
+| `-a>` | 29,843 |
+| `->p` | 10,792 |
+| `->i` | 4,765 |
+| `-t>` | 3,022 |
+| `-a\|` | 2,415 |
+| `-t\|` | 698 |
+
+The SHA-256 checksum in `config/data_manifest.json` identifies the exact workbook. The workbook does not specify database releases. Redistribution rights for the compiled file have not been established. Contact the corresponding author about access. Tests of the deposited output tables run without this input.

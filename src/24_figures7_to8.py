@@ -75,7 +75,7 @@ warnings.filterwarnings("ignore")
 SOURCE = RESULTS / "source_data"
 SUPP = FIGURES / "supplementary"
 COMPLETE = RESULTS / "submission_tables"
-INTERACTOME = ROOT / "Human_Interactome.xlsx"
+INTERACTOME = ROOT / "data" / "external" / "interactome" / "Human_Interactome.xlsx"
 DM = ROOT / "data" / "external" / "depmap"
 _INTERACTOME_GRAPH: nx.Graph | None = None
 
@@ -97,7 +97,7 @@ MODULE_ORDER = [
 MODULE_COLORS = {
     "RTK–RAS/lung": COLORS["vermillion"],
     "PI3K": COLORS["orange"],
-    "WNT/GI": COLORS["green"],
+    "WNT/GI": "#009E73",
     "IDH/chromatin": COLORS["purple"],
     "Myeloid": COLORS["sky"],
     "TP53/lineage": COLORS["blue"],
@@ -875,7 +875,7 @@ def figure7() -> None:
                 cell_color = _blend(COLORS["vermillion"], min(abs(value) / 0.4, 1))
                 contrast = min(abs(value) / 0.4, 1)
             else:
-                group_color = COLORS["blue"] if col < 2 else COLORS["green"]
+                group_color = COLORS["blue"] if col < 2 else "#009E73"
                 cell_color = _blend(group_color, intensity)
                 contrast = intensity
             ax_a.add_patch(
@@ -901,7 +901,7 @@ def figure7() -> None:
     ax_a.text(0.98, -1.52, "tumour evidence", ha="center", va="center", fontsize=4.65, fontweight="bold")
     ax_a.text(4.98, -1.52, "lineage-adjusted functional associations", ha="center", va="center", fontsize=4.65, fontweight="bold")
     ax_a.plot([0.03, 1.97], [-1.16, -1.16], color=COLORS["blue"], lw=1.0, clip_on=False)
-    ax_a.plot([2.03, 7.97], [-1.16, -1.16], color=COLORS["green"], lw=1.0, clip_on=False)
+    ax_a.plot([2.03, 7.97], [-1.16, -1.16], color="#009E73", lw=1.0, clip_on=False)
     panel_label(ax_a, "a", x=-0.085, y=1.065)
     role_legend = [
         Patch(facecolor=color, edgecolor="none", label=label)
@@ -909,7 +909,7 @@ def figure7() -> None:
     ]
     fill_legend = [
         Patch(facecolor=_blend(COLORS["blue"], 0.75), edgecolor="none", label="tumour/driver evidence"),
-        Patch(facecolor=_blend(COLORS["green"], 0.75), edgecolor="none", label="functional association"),
+        Patch(facecolor=_blend("#009E73", 0.75), edgecolor="none", label="functional association"),
         Patch(facecolor=_blend(COLORS["vermillion"], 0.75), edgecolor="none", label="mutant less dependent"),
     ]
     ax_a.legend(
@@ -1892,8 +1892,8 @@ def _draw_network(
     ax.axis("off")
 
     edge_legend = [
-        Line2D([0], [0], color=COLORS["blue"], lw=1.5, label="mutual exclusivity"),
-        Line2D([0], [0], color=COLORS["vermillion"], lw=1.5, label="co-occurrence"),
+        Line2D([0], [0], color=COLORS["blue"], lw=1.5, label="OR < 1"),
+        Line2D([0], [0], color=COLORS["vermillion"], lw=1.5, label="OR > 1"),
         Line2D([0], [0], color=COLORS["purple"], lw=1.5, ls=(0, (2, 1.4)), label="context-dependent sign"),
         Line2D([0], [0], color=COLORS["grey"], lw=0.45, label=r"$q=10^{-5}$"),
         Line2D([0], [0], color=COLORS["grey"], lw=1.8, label=r"$q\leq10^{-120}$"),
@@ -1929,7 +1929,7 @@ def _draw_network(
             bbox_to_anchor=(0.50, -0.155),
             columnspacing=0.8,
             handlelength=1.3,
-            title="Association (colour); q value (width); interactome (outline)",
+            title="Direction, significance and interactome links",
             title_fontsize=4.4,
         )
     else:
@@ -1942,7 +1942,7 @@ def _draw_network(
             bbox_to_anchor=(0.50, -0.07),
             columnspacing=0.8,
             handlelength=1.3,
-            title="Association (colour); q value (width); interactome (outline)",
+            title="Direction, significance and interactome links",
             title_fontsize=4.4,
         )
 
@@ -2018,9 +2018,9 @@ def _draw_module_matrix(ax: plt.Axes, main: pd.DataFrame, source_complete: pd.Da
                 color=color,
                 linespacing=0.85,
             )
-    cbar = plt.colorbar(image, ax=ax, orientation="horizontal", fraction=0.045, pad=0.12, aspect=35)
+    cbar = plt.colorbar(image, ax=ax, orientation="horizontal", fraction=0.045, pad=0.205, aspect=35)
     cbar.set_label(
-        "Descriptive mean log2 odds ratio; parentheses show selected contexts",
+        "Mean log₂ OR (number of associations)",
         fontsize=4.8,
     )
     cbar.ax.tick_params(labelsize=4.4)
@@ -2049,8 +2049,8 @@ def _draw_context_composition(
     y = np.arange(len(wide))
     exclusive_values = wide.get("mutually exclusive", pd.Series(0, index=wide.index)).to_numpy()
     co_values = wide.get("co-occurring", pd.Series(0, index=wide.index)).to_numpy()
-    ax.barh(y, exclusive_values, color=COLORS["blue"], label="mutually exclusive")
-    ax.barh(y, co_values, left=exclusive_values, color=COLORS["vermillion"], label="co-occurring")
+    ax.barh(y, exclusive_values, color=COLORS["blue"], label="OR < 1")
+    ax.barh(y, co_values, left=exclusive_values, color=COLORS["vermillion"], label="OR > 1")
     ax.set_yticks(y, wide.index, fontsize=4.25)
     ax.set_xlabel(xlabel)
     ax.legend(
@@ -2221,7 +2221,7 @@ def figure8() -> None:
     _draw_context_composition(
         ax_c,
         context_counts,
-        xlabel="Literature-guided display contexts",
+        xlabel="Selected gene-pair associations",
     )
     panel_label(ax_c, "c", x=-0.23, y=1.02)
     fig.subplots_adjust(left=0.04, right=0.985, top=0.955, bottom=0.075)
@@ -2257,40 +2257,33 @@ def figure8() -> None:
         interactions.cmhReplicated.fillna(False)
         & interactions.leaveTwoOutCrossAssayConcordant.fillna(False)
     )
-    cascade = [
-        ("cancer–pair tests", len(interactions)),
-        ("primary FDR < 0.05", int((interactions.cmh_full_fdr < 0.05).sum())),
-        ("stable with leave-two-out", int(((interactions.cmh_full_fdr < 0.05) & stable_under_background_burden).sum())),
-        ("cross-assay concordant in both", int(((interactions.cmh_full_fdr < 0.05) & stable_under_background_burden & concordant_under_both).sum())),
-        (
-            "high-evidence; primary q < 1e-6",
-            int(
-                (
-                    concordant_under_both
-                    & stable_under_background_burden
-                    & (interactions.cmh_full_fdr < 1e-6)
-                    & interactions.geneA.isin(high_evidence_genes)
-                    & interactions.geneB.isin(high_evidence_genes)
-                    & (interactions.full_nA >= 10)
-                    & (interactions.full_nB >= 10)
-                ).sum()
-            ),
-        ),
-        ("expanded display contexts", len(expanded)),
-    ]
-    cascade_frame = pd.DataFrame(cascade, columns=["selectionStage", "nCancerPairRows"])
-    cascade_frame["displayOrder"] = np.arange(1, len(cascade_frame) + 1)
-    cascade_frame.to_csv(SOURCE / "figureS3_panel_b_selection_cascade.csv", index=False)
-    cascade_plot = cascade_frame.iloc[::-1].reset_index(drop=True)
-    y = np.arange(len(cascade_plot))
-    ax_b.barh(y, cascade_plot.nCancerPairRows, color=COLORS["blue"], alpha=0.82)
-    ax_b.set_xscale("log")
-    ax_b.set_yticks(y, cascade_plot.selectionStage, fontsize=4.25)
-    ax_b.set_xlabel("Cancer-specific gene-pair tests (log scale)")
-    for yy, value in zip(y, cascade_plot.nCancerPairRows):
-        ax_b.text(value * 1.10, yy, f"{int(value):,}", va="center", fontsize=4.25)
-    ax_b.set_xlim(25, max(cascade_frame.nCancerPairRows) * 2.6)
 
+    key=lambda t:set(zip(t.cancer,t.pair))
+    series = [
+        ("All cancer–pair tests",len(interactions),"screen"),
+        ("Primary FDR < 0.05",int((interactions.cmh_full_fdr < 0.05).sum()),"screen"),
+        ("Stable, both FDRs < 0.05",int(((interactions.cmh_full_fdr < 0.05)&stable_under_background_burden).sum()),"screen"),
+        ("Concordant in both models",int(((interactions.cmh_full_fdr < 0.05)&stable_under_background_burden&concordant_under_both).sum()),"screen"),
+        ("Additional candidate pool",len(candidate),"screen"),
+        ("Added from candidate pool",len(key(expanded)-key(main)),"additional"),
+        ("Retained from Fig 8",len(main),"retained"),
+        ("Expanded network",len(expanded),"total")]
+    print(series)
+    assert [r[1] for r in series]==[74582,38609,6221,1540,437,17,37,54]
+    cascade_frame=pd.DataFrame(series,columns=["selectionStage","nCancerPairRows","source"])
+    cascade_frame["displayOrder"]=np.arange(1,len(series)+1)
+    cascade_frame.to_csv(SOURCE/"figureS3_panel_b_selection_cascade.csv",index=False)
+    cp=cascade_frame.iloc[::-1].reset_index(drop=True)
+    y=np.array([0.,1.,2.,3.45,4.45,5.45,6.45,7.45])
+    ax_b.barh(y,cp.nCancerPairRows,color=[COLORS["black"],COLORS["vermillion"],"#009E73"]+[COLORS["blue"]]*5,alpha=.85,height=.68)
+    ax_b.set_xscale("log")
+    ax_b.set_yticks(y,cp.selectionStage,fontsize=4.15)
+    ax_b.set_xlabel("Cancer-specific gene-pair comparisons (log scale)")
+    for yy,v in zip(y,cp.nCancerPairRows):
+        ax_b.text(v*1.13,yy,f"{v:,}",va="center",fontsize=4.28)
+    ax_b.set_xlim(9,220000)
+    ax_b.axhline(2.72,color="#B5BBC0",lw=.55,ls="--")
+    ax_b.text(.97,.21,"17 + 37 = 54",fontsize=5.1,ha="right",va="center",fontweight="bold",transform=ax_b.transAxes)
     stability = interactions[
         (interactions.noBurden_full_or > 0)
         & (interactions.leaveTwoOut_full_or > 0)
@@ -2345,15 +2338,15 @@ def figure8() -> None:
     ax_c.text(
         0.03,
         0.96,
-        f"n={len(stability):,} estimable rows\nSpearman ρ={rho:.2f}",
+        f"n={len(stability):,} estimable associations\nSpearman ρ={rho:.2f}",
         transform=ax_c.transAxes,
         va="top",
         fontsize=4.35,
     )
     ax_c.set_xlim(-extent, extent)
     ax_c.set_ylim(-extent, extent)
-    ax_c.set_xlabel("Primary no-burden log2 OR")
-    ax_c.set_ylabel("Leave-two-out background-burden log2 OR")
+    ax_c.set_xlabel("Primary log₂ OR")
+    ax_c.set_ylabel("Leave-two-out log₂ OR")
     ax_c.legend(
         handles=[
             Line2D(
@@ -2363,7 +2356,7 @@ def figure8() -> None:
                 ls="",
                 mfc=COLORS["orange"],
                 mec="white",
-                label="Expanded display",
+                label="Expanded network",
             ),
             Line2D(
                 [0, 1],

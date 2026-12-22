@@ -1,0 +1,33 @@
+datasetId,context,scope,cancer,geneA,geneB,term,chiSquare,degreesFreedom,phTestP,transform,diagnostic,tiesMethod,phFdr,phFdrFamily
+cancer-specific_LUAD_KEAP1_KRAS_positive,KEAP1–KRAS (LUAD),cancer-specific,LUAD,KEAP1,KRAS,A_only,21.67454089,1,3.230504328e-06,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_LUAD_KEAP1_KRAS_positive,KEAP1–KRAS (LUAD),cancer-specific,LUAD,KEAP1,KRAS,B_only,0.5852954179,1,0.4442441395,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_LUAD_KEAP1_KRAS_positive,KEAP1–KRAS (LUAD),cancer-specific,LUAD,KEAP1,KRAS,Both,29.20661949,1,6.505656679e-08,rank,cox.zph scaled Schoenfeld-residual test,Efron,5.204525343e-07,"Eight selected Fig 9c,d joint-state PH tests"
+cancer-specific_LUAD_KEAP1_KRAS_positive,KEAP1–KRAS (LUAD),cancer-specific,LUAD,KEAP1,KRAS,GLOBAL,66.1947273,3,2.78463087e-14,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_MDS_ASXL1_RUNX1_positive,ASXL1–RUNX1 (MDS),cancer-specific,MDS,ASXL1,RUNX1,A_only,5.078649616,1,0.02422222829,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_MDS_ASXL1_RUNX1_positive,ASXL1–RUNX1 (MDS),cancer-specific,MDS,ASXL1,RUNX1,B_only,0.1705767699,1,0.6795997219,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_MDS_ASXL1_RUNX1_positive,ASXL1–RUNX1 (MDS),cancer-specific,MDS,ASXL1,RUNX1,Both,4.929052574,1,0.02640879261,rank,cox.zph scaled Schoenfeld-residual test,Efron,0.1056351704,"Eight selected Fig 9c,d joint-state PH tests"
+cancer-specific_MDS_ASXL1_RUNX1_positive,ASXL1–RUNX1 (MDS),cancer-specific,MDS,ASXL1,RUNX1,GLOBAL,12.22869389,3,0.006639433556,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_PAAD_CDKN2A_KRAS_positive,CDKN2A–KRAS (PAAD),cancer-specific,PAAD,CDKN2A,KRAS,A_only,3.734401371,1,0.05330276351,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_PAAD_CDKN2A_KRAS_positive,CDKN2A–KRAS (PAAD),cancer-specific,PAAD,CDKN2A,KRAS,B_only,0.0392719288,1,0.8429109138,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_PAAD_CDKN2A_KRAS_positive,CDKN2A–KRAS (PAAD),cancer-specific,PAAD,CDKN2A,KRAS,Both,0.1017280076,1,0.7497657298,rank,cox.zph scaled Schoenfeld-residual test,Efron,0.7497657298,"Eight selected Fig 9c,d joint-state PH tests"
+cancer-specific_PAAD_CDKN2A_KRAS_positive,CDKN2A–KRAS (PAAD),cancer-specific,PAAD,CDKN2A,KRAS,GLOBAL,3.783191925,3,0.2858472545,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_UCEC_ARID1A_PTEN_positive,ARID1A–PTEN (UCEC),cancer-specific,UCEC,ARID1A,PTEN,A_only,0.0821136075,1,0.7744532892,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_UCEC_ARID1A_PTEN_positive,ARID1A–PTEN (UCEC),cancer-specific,UCEC,ARID1A,PTEN,B_only,0.05198378256,1,0.8196466112,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_UCEC_ARID1A_PTEN_positive,ARID1A–PTEN (UCEC),cancer-specific,UCEC,ARID1A,PTEN,Both,2.019919444,1,0.1552473774,rank,cox.zph scaled Schoenfeld-residual test,Efron,0.2483958038,"Eight selected Fig 9c,d joint-state PH tests"
+cancer-specific_UCEC_ARID1A_PTEN_positive,ARID1A–PTEN (UCEC),cancer-specific,UCEC,ARID1A,PTEN,GLOBAL,2.732206309,3,0.4347818861,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_PAAD_KRAS_SMAD4_positive,KRAS–SMAD4 (PAAD),cancer-specific,PAAD,KRAS,SMAD4,A_only,0.1999767969,1,0.6547395755,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_PAAD_KRAS_SMAD4_positive,KRAS–SMAD4 (PAAD),cancer-specific,PAAD,KRAS,SMAD4,B_only,1.87014693,1,0.1714582524,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_PAAD_KRAS_SMAD4_positive,KRAS–SMAD4 (PAAD),cancer-specific,PAAD,KRAS,SMAD4,Both,1.08966592,1,0.2965452421,rank,cox.zph scaled Schoenfeld-residual test,Efron,0.3953936562,"Eight selected Fig 9c,d joint-state PH tests"
+cancer-specific_PAAD_KRAS_SMAD4_positive,KRAS–SMAD4 (PAAD),cancer-specific,PAAD,KRAS,SMAD4,GLOBAL,3.6949157,3,0.2963480773,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_MDS_ASXL1_SRSF2_positive,ASXL1–SRSF2 (MDS),cancer-specific,MDS,ASXL1,SRSF2,A_only,6.963479314,1,0.008319010483,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_MDS_ASXL1_SRSF2_positive,ASXL1–SRSF2 (MDS),cancer-specific,MDS,ASXL1,SRSF2,B_only,0.005276678121,1,0.942092001,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+cancer-specific_MDS_ASXL1_SRSF2_positive,ASXL1–SRSF2 (MDS),cancer-specific,MDS,ASXL1,SRSF2,Both,3.245085007,1,0.07163797433,rank,cox.zph scaled Schoenfeld-residual test,Efron,0.1432759487,"Eight selected Fig 9c,d joint-state PH tests"
+cancer-specific_MDS_ASXL1_SRSF2_positive,ASXL1–SRSF2 (MDS),cancer-specific,MDS,ASXL1,SRSF2,GLOBAL,12.9735027,3,0.004694259157,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+pan-cancer_PAN-CANCER_KRAS_TP53_positive,KRAS–TP53 (pan-cancer),pan-cancer,PAN-CANCER,KRAS,TP53,A_only,19.27601816,1,1.131182821e-05,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+pan-cancer_PAN-CANCER_KRAS_TP53_positive,KRAS–TP53 (pan-cancer),pan-cancer,PAN-CANCER,KRAS,TP53,B_only,45.38576008,1,1.618065361e-11,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+pan-cancer_PAN-CANCER_KRAS_TP53_positive,KRAS–TP53 (pan-cancer),pan-cancer,PAN-CANCER,KRAS,TP53,Both,3.377797055,1,0.06608032395,rank,cox.zph scaled Schoenfeld-residual test,Efron,0.1432759487,"Eight selected Fig 9c,d joint-state PH tests"
+pan-cancer_PAN-CANCER_KRAS_TP53_positive,KRAS–TP53 (pan-cancer),pan-cancer,PAN-CANCER,KRAS,TP53,GLOBAL,102.3714984,3,4.803115436e-22,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+pan-cancer_PAN-CANCER_KMT2C_TP53_positive,KMT2C–TP53 (pan-cancer),pan-cancer,PAN-CANCER,KMT2C,TP53,A_only,12.48502374,1,0.0004102275003,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+pan-cancer_PAN-CANCER_KMT2C_TP53_positive,KMT2C–TP53 (pan-cancer),pan-cancer,PAN-CANCER,KMT2C,TP53,B_only,43.50205192,1,4.235150759e-11,rank,cox.zph scaled Schoenfeld-residual test,Efron,,
+pan-cancer_PAN-CANCER_KMT2C_TP53_positive,KMT2C–TP53 (pan-cancer),pan-cancer,PAN-CANCER,KMT2C,TP53,Both,0.5438234928,1,0.4608524524,rank,cox.zph scaled Schoenfeld-residual test,Efron,0.526688517,"Eight selected Fig 9c,d joint-state PH tests"
+pan-cancer_PAN-CANCER_KMT2C_TP53_positive,KMT2C–TP53 (pan-cancer),pan-cancer,PAN-CANCER,KMT2C,TP53,GLOBAL,53.95965115,3,1.14451397e-11,rank,cox.zph scaled Schoenfeld-residual test,Efron,,

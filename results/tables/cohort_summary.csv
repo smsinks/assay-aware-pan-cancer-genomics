@@ -4,10 +4,10 @@ studies_retained_after_screening,428,studies
 input_study_sample_records,370924,records
 studies_after_cross_study_specimen_reconciliation,378,studies
 canonical_specimens,227245,specimens
-studies_with_eligible_tissue_specimens,368,studies
-eligible_tissue_specimens,144139,specimens
+studies_with_eligible_specimens,368,studies
+eligible_specimens,144139,specimens
 contributing_studies,367,studies
-selected_tissue_tumours,132181,tumours
+selected_tumours,132181,tumours
 reviewed_cancer_families,89,families
 detailed_oncotree_codes,673,codes
 genes_in_compendium,1341,genes

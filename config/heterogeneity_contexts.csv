@@ -1,0 +1,49 @@
+cancer,pair,selectionSource
+AML,ASXL1-NPM1,Fig 8a
+AML,DNMT3A-SRSF2,Fig 8a
+AML,FLT3-NPM1,Fig 8a
+AML,NPM1-RUNX1,"Fig 8a, reference"
+BLCA,FGFR3-RB1,Fig 8a
+BLCA,FGFR3-TP53,Fig 8a
+BLCA,RB1-TP53,Fig 8a
+BRCA,AKT1-PIK3CA,Fig 8a
+BRCA,ESR1-TP53,Fig 8a
+BRCA,PIK3CA-TP53,Fig 8a
+CCRCC,BAP1-PBRM1,Fig 8a
+CHOL,BAP1-TP53,Fig 8a
+COADREAD,APC-BRAF,Fig 8a
+COADREAD,APC-KRAS,Fig 8a
+COADREAD,APC-RNF43,Fig 8a
+COADREAD,BRAF-KRAS,"Fig 8a, reference, principal"
+COADREAD,BRAF-RNF43,Additional pair
+COADREAD,KRAS-NRAS,Fig 8a
+COADREAD,KRAS-TP53,Additional pair
+COADREAD,PIK3CA-TP53,Fig 8a
+GBM,ATRX-IDH1,Additional pair
+GBM,ATRX-TP53,Additional pair
+GBM,EGFR-IDH1,Additional pair
+GBM,IDH1-PTEN,reference
+GBM,IDH1-TP53,Additional pair
+HCC,CTNNB1-TP53,Fig 8a
+HNSC,CDKN2A-TP53,Fig 8a
+LUAD,ATM-TP53,Fig 8a
+LUAD,EGFR-KEAP1,Fig 8a
+LUAD,EGFR-KRAS,"Fig 8a, reference, principal"
+LUAD,EGFR-STK11,Fig 8a
+LUAD,KEAP1-STK11,"Fig 8a, reference, principal"
+LUAD,KRAS-TP53,"Fig 8a, reference"
+LUAD,STK11-TP53,"Fig 8a, reference"
+LUSC,KEAP1-NFE2L2,reference
+MDS,SF3B1-SRSF2,reference
+MPN,CALR-JAK2,"reference, principal"
+PAAD,CDKN2A-TP53,Fig 8a
+PAAD,KRAS-TP53,"Fig 8a, reference"
+PRAD,APC-SPOP,Fig 8a
+PRAD,SPOP-TP53,Fig 8a
+SARC,NF1-TP53,Sarcoma assay check
+SARC,RB1-TP53,Sarcoma assay check
+SKCM,BRAF-NRAS,"Fig 8a, reference"
+UCEC,AKT1-PTEN,Fig 8a
+UCEC,CTNNB1-TP53,"Fig 8a, reference"
+UCEC,PIK3CA-PIK3R1,"Fig 8a, reference"
+UCEC,PTEN-TP53,"Fig 8a, reference"

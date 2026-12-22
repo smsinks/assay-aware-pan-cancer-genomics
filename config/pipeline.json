@@ -15,7 +15,7 @@
     "external_input_manifest": "config/data_manifest.json"
   },
   "expected_packaged_outputs": {
-    "result_tables": 41,
+    "result_tables": 45,
     "main_figures": 9,
     "supplementary_figures": 7
   }
